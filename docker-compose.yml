@@ -1,0 +1,11 @@
+# Optional: a single Redis instance for the distributed cache.
+# The three logical cache nodes are databases 0/1/2 on this one instance, so a
+# single container is all you need. The app also runs fine without Redis -- it
+# just falls back to SQLite (degraded mode).
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: typeahead-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
